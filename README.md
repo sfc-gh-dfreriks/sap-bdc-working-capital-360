@@ -5,7 +5,7 @@ A reference implementation of an SAP **Working Capital Insights**–style applic
 > **KPI glossary.** **DSO**, Days Sales Outstanding: how long customers take to pay. **DPO**, Days Payables Outstanding: how long we take to pay suppliers. **DIO**, Days Inventory Outstanding: how long stock sits before it is sold. **CCC**, Cash Conversion Cycle = DSO + DIO − DPO: the number of days cash is tied up between paying suppliers and collecting from customers. Lower is better.
 
 - **Pages:** Ask Cortex, Executive Dashboard (opens first; DSO / DPO / DIO / CCC), Cash & Liquidity (bank balances and a 13-week forecast), Accounts Receivable (aging, overdue, disputes, dunning), Accounts Payable (DPO, on-time rate, discounts captured and lost), Early Payment & Supply Chain Finance, Inventory, Working Capital Opportunities, and BDC Sources & Lineage. The app opens on the Executive Dashboard.
-- **Ask Cortex:** **Ask Cortex** is the first sidebar item, and every data page has an "Ask Cortex about <page>" button under its header with two suggested questions. The server gathers live facts for that page from the app's own tables and asks Snowflake Cortex (`AI_COMPLETE`, default model `claude-sonnet-4-5`, override with `CORTEX_MODEL`) for a short markdown analysis. It runs as a background job (`POST /api/ask-cortex`, then `GET /api/ask-cortex/:id` polled every 2 s). The `SAP_WORKING_CAPITAL_ANALYST` Cortex Agent is used from Snowflake Intelligence; the app has no separate agent page.
+- **Ask Cortex:** **Ask Cortex** is the first sidebar item, and every data page has an "Ask Cortex about <page>" button under its header with two suggested questions. The server gathers live facts for that page from the app's own tables and asks Snowflake Cortex (`AI_COMPLETE`, default model `claude-sonnet-4-5`, override with `CORTEX_MODEL`) for a short markdown analysis. It runs as a background job (`POST /api/ask-cortex`, then `GET /api/ask-cortex/:id` polled every 2 s). The `SAP_WORKING_CAPITAL_ANALYST` Cortex Agent is used from Snowflake CoWork; the app has no separate agent page.
 - **Early-payment levers:** the Early Payment & Supply Chain Finance page models SAP Taulia–style dynamic discounting and supply chain finance (SCF).
 
 ## Live
@@ -61,7 +61,48 @@ python3 scripts/create_org_listing.py   # WORKING_CAPITAL_360_ORG (internal mark
 
 `scripts/run_sql.py` uses the key-pair entry in `~/.snowflake/connections.toml`. It works around a stale `snow` CLI session cache.
 
+## Presales kit
+
+The kit is published in [`presales_kit/`](presales_kit/) (10 files; all data is synthetic). The builders write to
+`~/Documents/SAP/Presales_Kits/Working_Capital_360_Presales_Kit/`; copy the result into `presales_kit/` and commit after a rebuild.
+
+| File | What it is |
+|---|---|
+| [`00_Presales_Overview.pptx`](presales_kit/00_Presales_Overview.pptx) | Overview deck for the customer conversation |
+| [`00_START_HERE.docx`](presales_kit/00_START_HERE.docx) | What is in the kit and the order to use it |
+| [`01_Management_Summary.docx`](presales_kit/01_Management_Summary.docx) | One-page business summary |
+| [`02_Demo_Scripts_by_Persona.docx`](presales_kit/02_Demo_Scripts_by_Persona.docx) | Click-by-click demo scripts for each persona |
+| [`03_SE_Quick_Start.docx`](presales_kit/03_SE_Quick_Start.docx) | Get the demo running fast |
+| [`05_Architecture_and_Install.docx`](presales_kit/05_Architecture_and_Install.docx) | Architecture and installation detail |
+| [`06_Setup_and_Access.docx`](presales_kit/06_Setup_and_Access.docx) | Accounts, the Native App listing and access |
+| [`07_SAP_Working_Capital_360_Demo_Guide.pptx`](presales_kit/07_SAP_Working_Capital_360_Demo_Guide.pptx) | Demo guide deck |
+| [`SAP_Working_Capital_360_Demo.pptx`](presales_kit/SAP_Working_Capital_360_Demo.pptx) | Demo deck |
+| [`SAP_Working_Capital_360_Walkthrough.mp4`](presales_kit/SAP_Working_Capital_360_Walkthrough.mp4) | Narrated walkthrough video |
+
+## Usage attribution
+
+Every Snowflake session the Native App opens is tagged, so its use can be tracked in the account's own query history.
+The server (`service/app/server/src/services/snowflake.ts`) runs `ALTER SESSION SET QUERY_TAG` on connect with:
+
+```json
+{"wm":"sf_solutions","uc":"sap_working_capital_360","v":"V1","dep":"native_listing","cmp":"app_server"}
+```
+
+`uc` names the app, `dep` the deployment (`native_listing` inside the Native App) and `cmp` the component. The agent `SAP_WORKING_CAPITAL_ANALYST` and the `SAP_WORKING_CAPITAL_360` database also
+carry the object tag `MFG_ADMIN.USAGE.WC_USE_CASE`, which covers work without a session tag (dynamic-table refreshes,
+agent calls from Snowflake CoWork). To see usage:
+
+```sql
+SELECT DATE_TRUNC(day, START_TIME)::DATE AS day, COUNT(*) AS queries, COUNT(DISTINCT USER_NAME) AS users
+FROM SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
+WHERE TRY_PARSE_JSON(QUERY_TAG):uc::STRING = 'sap_working_capital_360'
+  AND START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY 1 ORDER BY 1;
+```
+
+The tag is attribution, not enforcement, and `ACCOUNT_USAGE` lags by up to about 45 minutes.
+
 ## Related folders
 - `../working_capital_360_react`: local dev app (server 3010, client 5185)
 - `../working-capital-360-public`: static GitHub Pages build
-- `~/Documents/SAP/Working_Capital_360_Presales_Kit`: presales deliverables (`tools/build_*.py`)
+- `~/Documents/SAP/Presales_Kits/Working_Capital_360_Presales_Kit`: presales deliverables (`tools/build_*.py`)
