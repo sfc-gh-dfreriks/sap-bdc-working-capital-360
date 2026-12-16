@@ -1,6 +1,6 @@
-# Architecture — SAP BDC Working Capital 360 (Working Capital Insights)
+# Architecture — SAP BDC Working Capital (Working Capital Insights)
 
-Working Capital 360 is built on a **medallion architecture** inside Snowflake. It reads SAP
+Working Capital is built on a **medallion architecture** inside Snowflake. It reads SAP
 finance data through **SAP Business Data Cloud (BDC) Connect for Snowflake** zero-copy
 shares and turns it into a **Working Capital Insights** model covering DSO, DPO, DIO,
 the cash conversion cycle, liquidity, and SAP Taulia early-payment levers. There is no ETL,

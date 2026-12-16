@@ -1,4 +1,4 @@
-# Use Cases — SAP BDC Working Capital 360
+# Use Cases — SAP BDC Working Capital
 
 > Working capital intelligence over SAP BDC finance data products: DSO, DPO, DIO, cash conversion cycle, liquidity, and SAP Taulia early-payment levers.
 

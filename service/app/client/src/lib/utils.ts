@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-/** Money in USD (all Working Capital 360 figures are *_USD at fixed illustrative FX). */
+/** Money in USD (all Working Capital figures are *_USD at fixed illustrative FX). */
 export function formatDollar(value: number | null): string {
   const sym = '$';
   if (value == null) return `${sym}0`;

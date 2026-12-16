@@ -7,7 +7,7 @@ create schema if not exists SAP_WORKING_CAPITAL_360.AGENTS;
 
 CREATE OR REPLACE AGENT SAP_WORKING_CAPITAL_360.AGENTS.SAP_WORKING_CAPITAL_ANALYST
 WITH PROFILE='{"display_name":"SAP Working Capital Analyst"}'
-COMMENT='Natural-language analytics over SAP Working Capital 360 (DSO/DPO/DIO/CCC, AR, AP, early pay, inventory, cash forecast).'
+COMMENT='Natural-language analytics over SAP Working Capital (DSO/DPO/DIO/CCC, AR, AP, early pay, inventory, cash forecast).'
 FROM SPECIFICATION $$
 {
   "models": {

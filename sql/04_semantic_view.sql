@@ -111,4 +111,4 @@ create or replace semantic view SAP_WORKING_CAPITAL_360.SEMANTIC.SAP_WORKING_CAP
     INVENTORY.TOTAL_INVENTORY as SUM(INVENTORY.INVENTORY_VALUE_USD) comment='Inventory value (sum across categories; use one month).',
     CASH_FORECAST.NET_CASH_FLOW as SUM(CASH_FORECAST.AR_RECEIPTS_USD - CASH_FORECAST.AP_PAYMENTS_USD - CASH_FORECAST.PAYROLL_USD - CASH_FORECAST.OTHER_OPEX_USD) comment='Forecast net cash flow.'
   )
-  comment='SAP Working Capital 360: DSO/DPO/DIO/CCC, AR aging & collections, AP & early-pay (dynamic discounting, supply chain finance), inventory and 13-week cash forecast. Amounts in USD.';
+  comment='SAP Working Capital: DSO/DPO/DIO/CCC, AR aging & collections, AP & early-pay (dynamic discounting, supply chain finance), inventory and 13-week cash forecast. Amounts in USD.';

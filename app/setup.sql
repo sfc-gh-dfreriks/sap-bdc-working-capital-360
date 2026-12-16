@@ -1,5 +1,5 @@
 -- =====================================================================
--- SAP Working Capital 360 Native App — SELF-CONTAINED setup script
+-- SAP Working Capital Native App — SELF-CONTAINED setup script
 -- Data is bundled in the package (SHARED_DATA). No consumer references.
 -- Powers the SAP_WORKING_CAPITAL_360_ANALYTICS semantic view
 -- (the same model behind the account-level SAP_WORKING_CAPITAL_ANALYST agent).
@@ -146,7 +146,7 @@ create or replace semantic view app_data.SAP_WORKING_CAPITAL_360_ANALYTICS
     INVENTORY.TOTAL_INVENTORY as SUM(INVENTORY.INVENTORY_VALUE_USD) comment='Inventory value (sum across categories; use one month).',
     CASH_FORECAST.NET_CASH_FLOW as SUM(CASH_FORECAST.AR_RECEIPTS_USD - CASH_FORECAST.AP_PAYMENTS_USD - CASH_FORECAST.PAYROLL_USD - CASH_FORECAST.OTHER_OPEX_USD) comment='Forecast net cash flow.'
   )
-  comment='SAP Working Capital 360: DSO/DPO/DIO/CCC, AR aging & collections, AP & early-pay (dynamic discounting, supply chain finance), inventory and 13-week cash forecast. Amounts in USD.';
+  comment='SAP Working Capital: DSO/DPO/DIO/CCC, AR aging & collections, AP & early-pay (dynamic discounting, supply chain finance), inventory and 13-week cash forecast. Amounts in USD.';
 
 GRANT SELECT ON SEMANTIC VIEW app_data.SAP_WORKING_CAPITAL_360_ANALYTICS TO APPLICATION ROLE app_public;
 

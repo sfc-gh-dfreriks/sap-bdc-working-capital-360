@@ -1,4 +1,4 @@
-# L0 — SAP BDC data products used by Working Capital 360
+# L0 — SAP BDC data products used by Working Capital
 
 Zero-copy BDC Connect shares in `dfreriksdemo` (schema `BDCCONNECT`), surfaced as `SAP_WORKING_CAPITAL_360.SAP_BDC_L1` views.
 

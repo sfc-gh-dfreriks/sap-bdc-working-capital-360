@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the SAP Working Capital 360 presales decks on the SAP branded template.
+"""Build the SAP Working Capital presales decks on the SAP branded template.
 
     00_Presales_Overview.pptx          ten slides: problem, SAP + Taulia, architecture, app, story, ask
     SAP_Working_Capital_360_Demo.pptx  screenshot-led walkthrough of every page
@@ -50,7 +50,7 @@ def d(v):
 
 def cover(prs, f, subtitle):
     s = prs.slides.add_slide(prs.slide_layouts[13])
-    set_ph(s, 3, "SAP WORKING CAPITAL 360")
+    set_ph(s, 3, "SAP WORKING CAPITAL")
     set_ph(s, 0, "SAP finance data as governed working capital intelligence")
     set_ph(s, 2, f"{subtitle} · verified {f['verified_on']}")
     return s
@@ -114,7 +114,7 @@ def o04_pattern(prs, f):
         ("L1", f"SAP BDC L1 · {len(f['l1_objects'])} views", "Typed passthrough views over the shares", SF_BLUE),
         ("L2", f"Analytics · {len(f['analytics_objects'])} objects, {len(f['dynamic_tables'])} dynamic tables",
          f"{lc['DT_AR']:,} AR and {lc['DT_AP']:,} AP items, monthly KPIs, 13-week forecast", SF_BLUE),
-        ("SEM", "SAP Working Capital 360 Analytics semantic view",
+        ("SEM", "SAP Working Capital Analytics semantic view",
          f"{sv.get('table', 0)} tables · {sv.get('dimension', 0)} dimensions · {sv.get('metric', 0)} metrics", VIOLET),
         ("AI", "SAP Working Capital Analyst agent", "Cortex Agent in Snowflake Intelligence", VIOLET),
         ("APP", f"Native App · {f['app_page_count']} pages", "React + Express on SPCS, data bundled", DK2),

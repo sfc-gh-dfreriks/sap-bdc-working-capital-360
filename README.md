@@ -1,6 +1,6 @@
-# SAP BDC Working Capital 360
+# SAP BDC Working Capital
 
-A reference implementation of an SAP **Working Capital Insights**–style application on Snowflake, built on SAP Business Data Cloud (BDC) data products shared zero-copy via **BDC Connect for Snowflake**. It follows the same pattern as the Finance, Spend, Sales, People and Supply Chain 360 apps.
+A reference implementation of an SAP **Working Capital Insights**–style application on Snowflake, built on SAP Business Data Cloud (BDC) data products shared zero-copy via **BDC Connect for Snowflake**. It follows the same pattern as the Finance, Spend, Sales, People and Supply Chain apps.
 
 > **KPI glossary.** **DSO**, Days Sales Outstanding: how long customers take to pay. **DPO**, Days Payables Outstanding: how long we take to pay suppliers. **DIO**, Days Inventory Outstanding: how long stock sits before it is sold. **CCC**, Cash Conversion Cycle = DSO + DIO − DPO: the number of days cash is tied up between paying suppliers and collecting from customers. Lower is better.
 

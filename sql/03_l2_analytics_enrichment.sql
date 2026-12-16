@@ -1,5 +1,5 @@
 -- =====================================================================
--- L2 (gold) — ANALYTICS: Working Capital 360
+-- L2 (gold) — ANALYTICS: Working Capital
 --
 -- Real BDC signal : AR / AP invoices come from Entry View Journal Entry
 --                   (OPERATIONALACCTGDOCITEM) customer debit lines and

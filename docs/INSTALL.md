@@ -1,4 +1,4 @@
-# Install & Deploy — SAP BDC Working Capital 360
+# Install & Deploy — SAP BDC Working Capital
 
 There are two paths:
 - **A. Build the data platform** (L0→L1→L2→semantic→agent) for Snowflake Intelligence.

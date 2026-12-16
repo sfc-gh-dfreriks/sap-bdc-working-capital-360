@@ -264,7 +264,7 @@ router.get("/api/lineage", async (_req, res) => {
     const p = (sapSystem: string, dataProduct: string, l0Object: string, l1Object: string, rows: unknown, usage: string) =>
       ({ sapSystem, dataProduct, l0Object, l1Object: `SAP_BDC_L1.${l1Object}`, rows, usage });
     res.json({
-      app: "SAP BDC Working Capital 360",
+      app: "SAP BDC Working Capital",
       database: DB,
       sourceSystems: ["SAP S/4HANA Finance — Receivables, Payables & Cash Management", "SAP Taulia (working capital levers)"],
       summary:
@@ -296,7 +296,7 @@ router.get("/api/lineage", async (_req, res) => {
         { name: "L0 — Bronze (BDC Zero-Copy)", tone: "bronze", objects: ["SAP_BDC_DEMO_ENTRY_VIEW_JOURNAL_ENTRY", "SAP_BDC_DEMO_SUPPLIER_INVOICE", "SAP_BDC_DEMO_CASH_FLOW", "SAP_BDC_DEMO_BANK_ACCOUNT", "SAP_BDC_DEMO_DISPUTE_CASE", "+7 more"] },
         { name: "L1 — Silver (Passthrough Views)", tone: "silver", objects: ["SAP_BDC_L1.OPERATIONAL_ACCTG_DOC_ITEM", "SAP_BDC_L1.CASH_FLOW_FORECAST", "SAP_BDC_L1.BANK_ACCOUNT", "SAP_BDC_L1.PAYMENT_TERMS"] },
         { name: "L2 — Gold (Dynamic Tables + Semantic View)", tone: "gold", objects: ["ANALYTICS.DT_AR_ITEMS", "ANALYTICS.DT_AP_ITEMS", "ANALYTICS.DT_WC_MONTHLY_KPI", "ANALYTICS.DT_CASH_FORECAST", "SEMANTIC.SAP_WORKING_CAPITAL_360_ANALYTICS"] },
-        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_WORKING_CAPITAL_ANALYST (Cortex Agent)", "SAP BDC Working Capital 360 (React)"] },
+        { name: "AI + Application", tone: "ai", objects: ["AGENTS.SAP_WORKING_CAPITAL_ANALYST (Cortex Agent)", "SAP BDC Working Capital (React)"] },
       ],
     });
   } catch (err) { res.status(500).json({ error: String(err) }); }

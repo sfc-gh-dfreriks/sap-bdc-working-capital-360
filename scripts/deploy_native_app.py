@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deploy the Working Capital 360 Native App into one account (run once per region).
+Deploy the Working Capital Native App into one account (run once per region).
 
 Assumes:
   * The container image has been pushed (see build_and_push.sh)

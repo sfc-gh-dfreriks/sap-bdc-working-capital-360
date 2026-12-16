@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * export-static.mjs — Working Capital 360
+ * export-static.mjs — Working Capital
  * Static point-in-time snapshot for the public (anonymous) build.
  *
  * Filters: companies (3) x period. We bake the full company power set

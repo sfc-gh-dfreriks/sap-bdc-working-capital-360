@@ -1,6 +1,6 @@
-# SAP Working Capital 360 — Working Capital Insights
+# SAP Working Capital — Working Capital Insights
 
-A self-contained Snowflake Native App that runs the **SAP BDC Working Capital 360**
+A self-contained Snowflake Native App that runs the **SAP BDC Working Capital**
 Working Capital Insights dashboard (React + Express) on Snowpark Container Services.
 
 ## What's inside

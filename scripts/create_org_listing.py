@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Create a region-scoped ORGANIZATION LISTING for the Working Capital 360 Native App.
+Create a region-scoped ORGANIZATION LISTING for the Working Capital Native App.
 
 Organization listings (organization_profile INTERNAL) publish the app to all
 internal accounts in your org. Scoping access_regions to a SINGLE region avoids
@@ -23,7 +23,7 @@ from cryptography.hazmat.backends import default_backend
 PKG = "WORKING_CAPITAL_360_PKG"
 LISTING = "WORKING_CAPITAL_360_ORG"
 CONTACT = os.environ.get("LISTING_CONTACT", "you@example.com")
-DESC = ("Self-contained SAP Working Capital 360 dashboard (React + Express on Snowpark "
+DESC = ("Self-contained SAP Working Capital dashboard (React + Express on Snowpark "
         "Container Services) modelled on SAP BDC Working Capital Insights: DSO/DPO/DIO/CCC, "
         "cash & 13-week forecast, AR, AP, SAP Taulia-style early payment & SCF levers, inventory, "
         "an Ask Cortex page and per-page Ask Cortex buttons (Cortex AI_COMPLETE analysis of live app data), "
@@ -46,7 +46,7 @@ def connect(conn_name, **kw):
 
 
 def create(target, region, wh):
-    manifest = f'''title: "SAP Working Capital 360"
+    manifest = f'''title: "SAP Working Capital"
 description: "{DESC}"
 organization_profile: "INTERNAL"
 organization_targets:

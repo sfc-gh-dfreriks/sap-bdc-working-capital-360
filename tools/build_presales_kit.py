@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the SAP Working Capital 360 presales kit documents.
+"""Build the SAP Working Capital presales kit documents.
 
-Mirrors the Spend 360 builder so the kits read as a set:
+Mirrors the Spend builder so the kits read as a set:
 
     00_START_HERE.docx               what is in the kit and which file to open
     01_Management_Summary.docx       customer-safe summary
@@ -33,7 +33,7 @@ KIT = pathlib.Path.home() / "Documents" / "SAP" / "Working_Capital_360_Presales_
 FACTS_FILE = pathlib.Path("/tmp/wc_facts.json")
 SHOTS = pathlib.Path("/tmp/wc_shots_kit")
 DATE = date.today().strftime("%d %B %Y")
-NAME = "SAP Working Capital 360"
+NAME = "SAP Working Capital"
 
 SOURCES = [
     ("SAP Taulia — working capital management", "https://taulia.com/working-capital-dg-ppc/"),
@@ -140,7 +140,7 @@ def sources(doc):
 
 def build_start_here(F):
     doc = new_doc("Presales kit — start here", f"SAP Partnership Compass  ·  {DATE}  ·  Owner: Dave Freriks")
-    body(doc, "Working Capital 360 shows SAP finance data working as working capital intelligence on Snowflake, "
+    body(doc, "Working Capital shows SAP finance data working as working capital intelligence on Snowflake, "
               "reached through SAP Business Data Cloud with zero copy. It mirrors the SAP BDC Working Capital "
               "Insights intelligent app — overview, cash and liquidity, receivables, payables, inventory — and adds "
               "SAP Taulia-style early-payment levers, a cash-release opportunity model and a Cortex Agent over one "
@@ -171,8 +171,8 @@ def build_start_here(F):
     ], widths=[2.1, 3.8, 0.8])
     honesty_callout(doc, F)
     h1(doc, "The companion kits")
-    body(doc, "Sibling kits follow the same pattern: Finance 360, Spend 360, Sales 360, People 360 and Supply Chain 360. "
-              "Working Capital pairs naturally with Finance 360 (the P&L behind the cycle) and Spend 360 (the suppliers "
+    body(doc, "Sibling kits follow the same pattern: Finance, Spend, Sales, People and Supply Chain. "
+              "Working Capital pairs naturally with Finance (the P&L behind the cycle) and Spend (the suppliers "
               "behind DPO and the early-payment programs).")
     h1(doc, "Support")
     body(doc, f"Source and documentation: {F['repo']}. Questions: Dave Freriks.")
@@ -197,7 +197,7 @@ def build_management_summary(F):
     bullet(doc, "SAP Taulia supplies the levers: dynamic discounting and supply chain finance to extend DPO and capture "
                 "discounts, Flexible Funding, and AR finance to reduce DSO. SAP Taulia's marketing cites up to $3M of "
                 "value per $1B of payables — that is SAP Taulia's claim, not a result from this demo.")
-    h1(doc, "What Working Capital 360 does")
+    h1(doc, "What Working Capital does")
     for t in [
         "Reads SAP journal-entry, supplier-invoice, payment-terms, collections, cash-flow, bank and inventory data products through BDC Connect zero-copy shares — no extract, no second copy.",
         "Builds one governed model of receivables, payables, inventory, bank balances and a 13-week cash forecast, with DSO (Days Sales Outstanding), DPO (Days Payables Outstanding), DIO (Days Inventory Outstanding) and CCC (cash conversion cycle = DSO + DIO − DPO) by company and month.",
@@ -429,7 +429,7 @@ def build_setup(F):
         ["Your own account", "Run the SQL and demo via Snowflake Intelligence.", "See 05_Architecture_and_Install"],
     ], widths=[1.5, 2.8, 2.4])
     h1(doc, "Getting access (provision-360-access pattern)")
-    for t in [f"Request access in Slack; an admin runs the provision-360-access skill for Working Capital 360.",
+    for t in [f"Request access in Slack; an admin runs the provision-360-access skill for Working Capital.",
               f"It creates or reuses your Snowflake user and grants the application role through {F['app_role']}.",
               "Credentials and the app URL arrive in a private Slack DM — never in a channel.",
               f"Open Snowsight → Data Products → Apps → {F['native_app']}, and launch the app."]:
@@ -448,9 +448,9 @@ def build_setup(F):
     honesty_callout(doc, F)
     h1(doc, "Related assets")
     table(doc, ["Asset", "Where"], [
-        ["Finance 360 kit", "The P&L behind the cycle — Compass"],
-        ["Spend 360 kit", "Suppliers behind DPO and early-pay programs — Compass"],
-        ["Sales, People and Supply Chain 360 kits", "Same pattern, other domains — Compass"],
+        ["Finance kit", "The P&L behind the cycle — Compass"],
+        ["Spend kit", "Suppliers behind DPO and early-pay programs — Compass"],
+        ["Sales, People and Supply Chain kits", "Same pattern, other domains — Compass"],
     ], widths=[2.4, 4.3])
     h1(doc, "Contact")
     body(doc, "Dave Freriks — for access, or to scope pointing this at a customer's own BDC finance data.")

@@ -1,4 +1,4 @@
-# Demo Guide — SAP BDC Working Capital 360 (Working Capital Insights)
+# Demo Guide — SAP BDC Working Capital (Working Capital Insights)
 
 A ~10-minute flow showing how Snowflake × SAP Business Data Cloud turns SAP receivables,
 payables and cash data into a live, AI-powered **Working Capital Insights** app. The full

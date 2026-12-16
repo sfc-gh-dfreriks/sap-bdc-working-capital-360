@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Extract every figure the Working Capital 360 deliverables quote, with its provenance.
+"""Extract every figure the Working Capital deliverables quote, with its provenance.
 
 Mirrors tools/spend_facts.py in sap-bdc-spend-360. Nothing in the kit or decks is
 typed by hand: each figure is read live from SAP_WORKING_CAPITAL_360 and stamped
 with the query that produced it.
 
-Working Capital 360 specifics:
+Working Capital specifics:
   1. DSO/DPO/DIO in DT_WC_MONTHLY_KPI are trailing ratios, so multi-company values
      are weighted: DSO by REVENUE_USD, DPO by PURCHASES_USD, DIO by COGS_USD
      (the same weighting the app uses). CCC = DSO + DIO - DPO.

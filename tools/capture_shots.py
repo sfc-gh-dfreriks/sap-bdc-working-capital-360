@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture 1600x1000 screenshots of every Working Capital 360 page for the kit.
+"""Capture 1600x1000 screenshots of every Working Capital page for the kit.
 
 Walks the sidebar of the running local app (client 5185), clicking each label and
 waiting for data. Writes /tmp/wc_shots_kit/<id>.png and manifest.json.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build docs/SAP_Working_Capital_360_Demo_Guide.pptx.
 
-Uses the sibling Spend 360 demo guide as the template (same Snowflake layouts and
+Uses the sibling Spend demo guide as the template (same Snowflake layouts and
 shape positions). Each text frame is rewritten in place, keeping its run formatting,
 and three screenshot slides are added after Demo Act 1. Figures come from
 /tmp/wc_facts.json (run tools/wc_facts.py); screenshots come from
@@ -66,8 +66,8 @@ def set_text(shape, *texts):
 CONTENT = {
     1: ({0: ["Demo Guide & the Snowflake × SAP Business Data Cloud story"],
          1: ["Dave Freriks  |  Sales Engineering"],
-         2: ["SAP WORKING CAPITAL 360\vON SNOWFLAKE"]},
-        "Welcome. Today I'm showing SAP Working Capital 360, a Snowflake Native App built on SAP "
+         2: ["SAP WORKING CAPITAL\vON SNOWFLAKE"]},
+        "Welcome. Today I'm showing SAP Working Capital, a Snowflake Native App built on SAP "
         "Business Data Cloud finance data. It mirrors SAP Working Capital Insights and the SAP Taulia "
         "early-payment levers. The story: the CFO asks why our cash conversion cycle grew year over year."),
     2: ({0: ["Why Snowflake + SAP Business Data Cloud"],
@@ -81,7 +81,7 @@ CONTENT = {
          6: ["Two platforms, one governed data foundation"]},
         "Set up the problem. DSO, DPO and DIO sit in different SAP modules and the cash position sits "
         "at the banks. BDC shares the SAP side zero-copy; Snowflake joins it with non-SAP data and adds AI."),
-    3: ({0: ["What Is Working Capital 360?"],
+    3: ({0: ["What Is Working Capital?"],
          1: ["9 Working Capital Insights pages: cash conversion cycle, cash, AR, AP, early payment, inventory, levers."],
          2: ["A Cortex Agent answers plain-English questions over a governed semantic view."],
          3: ["Runs on SPCS with data, semantic view and UI bundled; nothing leaves Snowflake."],
@@ -100,7 +100,7 @@ CONTENT = {
          8: ["From SAP data product to a shareable AI app"]},
         "Walk the three steps: zero-copy in, curated into Working Capital Insights KPIs with the Taulia "
         "levers, and packaged as a one-click app. The dynamic tables refresh daily on their own."),
-    5: ({0: ["DEMOING WORKING CAPITAL 360", "THE 10-MINUTE FLOW"]},
+    5: ({0: ["DEMOING WORKING CAPITAL", "THE 10-MINUTE FLOW"]},
         "Transition: 'Let me show you the app. The CFO wants to know why our cash conversion cycle "
         "grew year over year.'"),
     6: ({0: ["The Demo Flow"],
@@ -179,7 +179,7 @@ CONTENT = {
          "Close with a clear ask per audience. Public demo: "
          "https://sfc-gh-dfreriks.github.io/sap-bdc-working-capital-public/"),
     15: ({}, "Thank the audience. Share the listing locator ORGDATACLOUD$INTERNAL$WORKING_CAPITAL_360_ORG "
-             "(role WORKING_CAPITAL_360_APP_USERS) so they can install Working Capital 360."),
+             "(role WORKING_CAPITAL_360_APP_USERS) so they can install Working Capital."),
 }
 
 SHOT_SLIDES = [
