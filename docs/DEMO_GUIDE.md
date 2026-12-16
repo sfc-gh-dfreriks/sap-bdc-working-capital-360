@@ -47,7 +47,7 @@ release the cash.
 ## Where to run it
 - **Native App (US):** https://eszht4-sfsenorthamerica-dfreriks-aws1-w2.snowflakecomputing.app
   (role `WORKING_CAPITAL_360_APP_USERS`).
-- **Public demo, no login:** https://sfc-gh-dfreriks.github.io/working-capital-360-public/
+- **Public demo, no login:** https://sfc-gh-dfreriks.github.io/sap-bdc-working-capital-public/
 - **Local:** `working_capital_360_react` → `npm run dev` (http://localhost:5185).
 
 ## Do / Don't

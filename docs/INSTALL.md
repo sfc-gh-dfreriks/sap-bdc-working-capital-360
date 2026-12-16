@@ -86,7 +86,7 @@ provision demo users with the `provision-360-access` pattern.
   - `tools/capture_shots.py` takes screenshots of the running app.
   - `tools/build_presales_kit.py` and `tools/build_decks.py` build the presales kit and decks.
   - `tools/build_demo_guide.py` builds the demo guide deck.
-- Public static demo: https://sfc-gh-dfreriks.github.io/working-capital-360-public/
+- Public static demo: https://sfc-gh-dfreriks.github.io/sap-bdc-working-capital-public/
 
 ## Cortex access
 ```sql

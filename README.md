@@ -9,7 +9,7 @@ A reference implementation of an SAP **Working Capital Insights**–style applic
 - **Early-payment levers:** the Early Payment & Supply Chain Finance page models SAP Taulia–style dynamic discounting and supply chain finance (SCF).
 
 ## Live
-- **Public demo (static, GitHub Pages):** https://sfc-gh-dfreriks.github.io/working-capital-360-public/
+- **Public demo (static, GitHub Pages):** https://sfc-gh-dfreriks.github.io/sap-bdc-working-capital-public/
 - **Native App (SPCS):** `WORKING_CAPITAL_360_APP`, internal listing `WORKING_CAPITAL_360_ORG` (region-scoped, one install per region). Users get the app role `APP_PUBLIC` through the access role `WORKING_CAPITAL_360_APP_USERS`, created on first use by the `provision-360-access` skill.
   - North America: https://eszht4-sfsenorthamerica-dfreriks-aws1-w2.snowflakecomputing.app
   - EMEA: https://ib3ite-sfseeurope-dfreriks-eu-demo.snowflakecomputing.app

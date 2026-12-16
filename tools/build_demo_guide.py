@@ -177,7 +177,7 @@ CONTENT = {
               "Snowflake region."],
           5: ["Take the story forward"]},
          "Close with a clear ask per audience. Public demo: "
-         "https://sfc-gh-dfreriks.github.io/working-capital-360-public/"),
+         "https://sfc-gh-dfreriks.github.io/sap-bdc-working-capital-public/"),
     15: ({}, "Thank the audience. Share the listing locator ORGDATACLOUD$INTERNAL$WORKING_CAPITAL_360_ORG "
              "(role WORKING_CAPITAL_360_APP_USERS) so they can install Working Capital 360."),
 }
